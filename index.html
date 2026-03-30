@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel's Crypto Addresses</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    h1 { margin-bottom: 8px; }
+    p { opacity: 0.85; margin-bottom: 30px; }
+    .address-box {
+      background: #1a1a1a;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 24px auto;
+      max-width: 460px;
+    }
+    .label {
+      font-size: 0.95em;
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+    .qr-container {
+      margin: 16px auto;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .address {
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 1.05em;
+      margin: 12px 0;
+      background: #111;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 14px 28px;
+      font-size: 1.05em;
+      background: #00ff9d;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+    }
+    button:hover { background: #00cc7a; }
+    .copied {
+      background: #00cc7a !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gabriel's Crypto Addresses</h1>
+  <p>Scan or copy to send ETH, BTC, ADA, SOL, tokens, or NFTs</p>
+
+  <div class="address-box">
+    <div class="label">Ethereum (ETH / ERC-20 / NFTs)</div>
+    <div class="qr-container" id="qr-eth"></div>
+    <div class="address" id="eth">0x806264F6Ec783E293067370f37d904F80Fd6485A</div>
+    <button onclick="copyAddress('eth')">Copy Ethereum Address</button>
+  </div>
+
+  <div class="address-box">
+    <div class="label">Bitcoin (BTC)</div>
+    <div class="qr-container" id="qr-btc"></div>
+    <div class="address" id="btc">bc1qhzy8u7uu8rnluw04zs83mcj3e9z88gma9vde2j</div>
+    <button onclick="copyAddress('btc')">Copy Bitcoin Address</button>
+  </div>
+
+  <div class="address-box">
+    <div class="label">Cardano (ADA)</div>
+    <div class="qr-container" id="qr-ada"></div>
+    <div class="address" id="ada">addr1qxp0hdau8rh5wtrqj2qk08aqj9dc3xagp74uzgeq07a46455yr2427hcnwvd0g0jhq99aknejgna45pejyxkh90ee77s0t7ldp</div>
+    <button onclick="copyAddress('ada')">Copy Cardano Address</button>
+  </div>
+
+  <div class="address-box">
+    <div class="label">Solana (SOL)</div>
+    <div class="qr-container" id="qr-sol"></div>
+    <div class="address" id="sol">7Qsn6igexTnM4oeGaU7V4gr7DuGxYy4DkgPUvkD6k5YD</div>
+    <button onclick="copyAddress('sol')">Copy Solana Address</button>
+  </div>
+
+  <script>
+    function generateQR(id, text) {
+      new QRCode(document.getElementById(id), {
+        text: text,
+        width: 180,
+        height: 180,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    window.onload = function() {
+      generateQR("qr-eth", "0x806264F6Ec783E293067370f37d904F80Fd6485A");
+      generateQR("qr-btc", "bc1qhzy8u7uu8rnluw04zs83mcj3e9z88gma9vde2j");
+      generateQR("qr-ada", "addr1qxp0hdau8rh5wtrqj2qk08aqj9dc3xagp74uzgeq07a46455yr2427hcnwvd0g0jhq99aknejgna45pejyxkh90ee77s0t7ldp");
+      generateQR("qr-sol", "7Qsn6igexTnM4oeGaU7V4gr7DuGxYy4DkgPUvkD6k5YD");
+    };
+
+    function copyAddress(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "✓ Copied!";
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
